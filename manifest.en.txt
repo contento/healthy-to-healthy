@@ -7,6 +7,7 @@
 04-functional-medicine.md
 05-food-agriculture.md
 06-calories-snacking.md
+06b-nutrition-takeaways.md
 07-sleep-light.md
 08-sprints-omara.md
 09-cortisol-stress.md
