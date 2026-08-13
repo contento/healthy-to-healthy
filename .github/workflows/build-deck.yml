@@ -1,0 +1,42 @@
+name: Build slide deck
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "slides/**"
+      - "manifest.*.txt"
+      - "assets/**"
+      - "build.sh"
+      - ".marprc.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Render deck
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome-stable
+        run: ./build.sh --render
+
+      - name: Commit rendered downloads
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add downloads/
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Render slide deck"
+            git push
+          fi
