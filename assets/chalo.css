@@ -1,0 +1,320 @@
+/* @theme chalo */
+
+/*
+  chalo — custom Marp theme inspired by the chalo.ai logo.
+  Palette:
+    --navy   #0E2A47  (deep, authoritative — title / section slides)
+    --blue   #3E89C9  (from the chalo.ai wordmark — accents, links)
+    --gold   #E9B042  (from the chalo.ai graph icon — rules, callouts)
+    --cream  #FAF7F2  (warm off-white — content background)
+    --slate  #1F2937  (body text)
+  Type:
+    - Headings: Playfair Display serif (Georgia fallback) — mirrors the
+      serif "chalo.ai" wordmark.
+    - Body: Inter (Helvetica Neue / Arial fallback).
+  Motif:
+    - Gold left rule on every slide.
+    - Gold underline on h1.
+    - chalo.ai logo lock-up, top-right, every slide.
+  Usage:
+    Register with marp-cli:
+      marp deck.md --theme-set assets/chalo.css ...
+    Then in the deck frontmatter:
+      theme: chalo
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --navy:  #0E2A47;
+  --blue:  #3E89C9;
+  --gold:  #E9B042;
+  --cream: #FAF7F2;
+  --slate: #1F2937;
+  --muted: #5B6B7D;
+}
+
+/* ---------- base ---------- */
+section {
+  width: 1280px;
+  height: 720px;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 26px;
+  color: var(--slate);
+  background-color: var(--cream);
+  padding: 70px 88px 96px;
+  position: relative;
+  overflow: hidden;
+
+  /* chalo.ai sponsor mark — bottom-right, above the footer line.
+     Path is relative to the deck markdown, not to this CSS file. */
+  background-image: url('assets/chalo-logo.png');
+  background-repeat: no-repeat;
+  background-position: bottom 22px right 65px;
+  background-size: auto 22px;
+}
+
+/* gold left rule */
+section::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 8px;
+  background: var(--gold);
+  z-index: 1;
+}
+
+/* Marp renders the global footer as <footer> and the page number via
+   [data-marpit-pagination]. We have to position both ourselves in a
+   custom theme. */
+section > footer {
+  position: absolute;
+  left: 88px;
+  right: 88px;
+  bottom: 24px;
+  font-size: 13px;
+  color: var(--muted);
+  z-index: 2;
+}
+section::after { /* pagination */
+  position: absolute;
+  right: 88px;
+  bottom: 24px;
+  font-size: 14px;
+  color: var(--muted);
+  z-index: 2;
+}
+section > header {
+  position: absolute;
+  left: 88px;
+  right: 88px;
+  top: 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+h1 { font-size: 58px; font-weight: 700; margin: 0 0 24px; }
+h2 { font-size: 40px; font-weight: 600; margin: 0 0 18px; }
+h3 { font-size: 28px; font-weight: 600; color: var(--blue); }
+
+/* gold underline under h1 */
+h1::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 4px;
+  background: var(--gold);
+  margin-top: 18px;
+  border-radius: 2px;
+}
+
+p, li { line-height: 1.5; }
+strong { color: var(--navy); }
+em     { color: var(--muted); }
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(62,137,201,0.35);
+}
+
+ul { padding-left: 1.1em; }
+ul li::marker { color: var(--gold); }
+
+blockquote {
+  border-left: 4px solid var(--blue);
+  padding: 6px 20px;
+  margin: 18px 0;
+  color: var(--navy);
+  font-style: italic;
+  background: rgba(62,137,201,0.06);
+}
+blockquote p { margin: 4px 0; }
+
+code {
+  background: rgba(14,42,71,0.07);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+img { border-radius: 6px; }
+
+footer {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- attributions and credits ---------- */
+/* .attr — quote attribution line (italic, muted). On section.quote slides
+   the more specific rule below overrides to 20px for readability. */
+.attr {
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 14px;
+}
+
+/* .credit — image / source footnote. Visually subordinate, never blue. */
+.credit {
+  font-size: 11px;
+  color: var(--muted);
+  opacity: 0.75;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* Links inside either class inherit the muted tone instead of --blue */
+.attr a, .credit a {
+  color: inherit;
+  border-bottom-color: rgba(91, 107, 125, 0.2);
+}
+
+/* ---------- title / section slides ---------- */
+section.title,
+section.section {
+  background-color: var(--navy);
+  color: var(--cream);
+  padding: 100px 90px;
+}
+section.title::before,
+section.section::before { background: var(--gold); width: 10px; }
+
+section.title h1,
+section.section h1 { color: var(--cream); font-size: 74px; }
+section.title h1::after,
+section.section h1::after { background: var(--gold); width: 96px; height: 5px; }
+
+section.title h2,
+section.section h2 {
+  color: var(--gold);
+  font-weight: 500;
+  font-style: italic;
+}
+
+section.title p,
+section.section p {
+  color: rgba(250,247,242,0.85);
+  font-size: 22px;
+}
+
+section.title a,
+section.section a {
+  color: var(--gold);
+  border-bottom-color: rgba(233,176,66,0.5);
+}
+
+section.title > footer,
+section.section > footer { color: rgba(250,247,242,0.55); }
+section.title::after,
+section.section::after { color: rgba(250,247,242,0.55); }
+
+/* ---------- quote slides ---------- */
+section.quote { background-color: #F5F5F5; }
+section.quote blockquote {
+  font-size: 30px;
+  border-left: 6px solid var(--gold);
+  background: transparent;
+  color: var(--navy);
+}
+section.quote .attr {
+  color: var(--muted);
+  font-size: 20px;
+  font-style: italic;
+  margin-top: 18px;
+}
+
+/* ---------- photo slides ---------- */
+/* Standard two-column layout: text left 656px, image right 480px box.
+   Use plain ![](image) in slide markdown — NOT Marp's ![bg right:X%] directive,
+   which bypasses CSS and bleeds edge-to-edge. */
+section.photo {
+  padding-right: 560px;
+  background-position: top 28px left 88px;
+}
+
+section.photo > footer {
+  right: 544px;
+}
+
+section.photo p:has(> img) {
+  display: contents;
+}
+
+section.photo p img {
+  position: absolute;
+  top: 44px;
+  right: 32px;
+  bottom: 44px;
+  width: 460px;
+  max-width: calc(100% - 64px);
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 0;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+/* ---------- two-column layout ---------- */
+section.two-col .cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+section.two-col .cols > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+section.two-col .cols img {
+  max-width: 100%;
+  max-height: 420px;
+  height: auto;
+  width: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------- grid slides ---------- */
+section.grid ul { columns: 2; column-gap: 48px; }
+section.grid li { break-inside: avoid; margin-bottom: 6px; }
+
+/* ---------- timeline ---------- */
+section.timeline ul {
+  list-style: none;
+  padding-left: 0;
+  columns: 2;
+  column-gap: 48px;
+}
+section.timeline li {
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--blue);
+  margin-bottom: 4px;
+  break-inside: avoid;
+  font-size: 22px;
+}
+section.timeline li strong { color: var(--blue); }
+
+/* prehistory (entries 1–7): muted gray */
+section.timeline li:nth-child(-n+7) { border-left-color: var(--muted); }
+section.timeline li:nth-child(-n+7) strong { color: var(--muted); }
+
+/* AI era (entries 17–21): gold */
+section.timeline li:nth-child(n+17) { border-left-color: var(--gold); }
+section.timeline li:nth-child(n+17) strong { color: var(--gold); }
+
+/* ---------- QR code row (title slide) ---------- */
+.qr-row {
+  display: flex;
+  gap: 32px;
+  margin-top: 32px;
+  align-items: flex-end;
+}
+.qr-row div { text-align: center; }
+.qr-row img { width: 96px; height: 96px; border-radius: 6px; display: block; margin: 0 auto 6px; }
+.qr-row p { font-size: 13px; color: rgba(250,247,242,0.70); margin: 0; font-style: normal; }

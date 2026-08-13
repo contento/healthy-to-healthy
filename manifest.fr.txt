@@ -1,0 +1,17 @@
+# French edition.
+# Slides 2 and 13 are the localized ones (see *.fr.md).
+
+01-title.md
+02-intro.fr.md
+03-disclaimer.md
+04-functional-medicine.md
+05-food-agriculture.md
+06-calories-snacking.md
+07-sleep-light.md
+08-sprints-omara.md
+09-cortisol-stress.md
+10-legal-drugs.md
+11-social-isolation.md
+12-status-merit.md
+13-close.fr.md
+14-references.md

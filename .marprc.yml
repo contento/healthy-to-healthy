@@ -1,0 +1,5 @@
+themeSet:
+  - ./assets/chalo.css
+allowLocalFiles: true
+options:
+  looseYAML: true
